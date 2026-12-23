@@ -1,4 +1,4 @@
-"""Verify a distribution without installing anything or accessing the network."""
+"""Verify a distribution offline. PDF mode requires the pinned style and a populated TeX cache."""
 from pathlib import Path
 import hashlib,json,subprocess,sys,tempfile,os,re
 from time import perf_counter
@@ -8,7 +8,8 @@ def check(cond,msg):
 def digest(f):
     return hashlib.sha256(f.read_bytes()).hexdigest()
 def integrity():
-    required=set(('.gitattributes stress.py article.txt axioms.txt bench.py build.py cert.csv cert.py check.py Core.lean '
+    required=set(('.gitignore BUILD.md check_tables.py STYLE-LICENSE paper.tex get_style.py check_pdf.py requirements.txt '
+        '.gitattributes stress.py article.txt axioms.txt bench.py build.py cert.csv cert.py check.py Core.lean '
         'design.py follow.jsonl follow.py FOLLOWUP.md learn.py LICENSE paper.pdf PROTOCOL.md '
         'report.py results.jsonl STIX-NOTICE.txt witness.jsonl witness.py verify.py README.md').split())
     found=set()
@@ -28,7 +29,7 @@ def integrity():
         check(x.startswith("'Endpoint."+n+"' ") and
               ('does not depend on any axioms' in x or
                set(re.search(r'\[(.*)\]',x)[1].split(', '))<={'propext','Quot.sound','Classical.choice'}),'Ax '+n)
-    for name in ('README.md','PROTOCOL.md','FOLLOWUP.md'):
+    for name in ('README.md','PROTOCOL.md','FOLLOWUP.md','BUILD.md'):
         for link in re.findall(r'\]\(([^)]+)\)',(root/name).read_text(encoding='utf8')):
             if not link.startswith(('https://','#')):
                 check((root/link.split('#')[0]).is_file(),'Broken link '+link)
@@ -79,18 +80,22 @@ def main(mode):
     if mode=='files':return
     if mode=='pdf':
         import pypdf
+        title='Robust Learning of Permutation Compositions from Partial Endpoints'
         doc=pypdf.PdfReader(root/'paper.pdf')
-        check(not doc.metadata.author and len(doc.pages)==21,'PDF metadata')
+        check(not doc.metadata.author and doc.metadata.title==title and len(doc.pages)==18,'PDF metadata')
         text=''.join(p.extract_text() for p in doc.pages)
-        check('Anonymous' not in text and 'λ' in text and 'δ' in text and '52.71' in text,'PDF text')
+        check('Anonymous' not in text and all(k in text for k in ('52.71','98.65','40604','81208','Codex')), 'PDF content')
+        run('check_pdf.py','paper.pdf')
         with tempfile.TemporaryDirectory(dir=root) as tmp:
             f=Path(tmp)/'paper.pdf'
-            run('build.py',f)
-            check(digest(f)==digest(root/'paper.pdf'),'PDF binary mismatch. Check font and ReportLab versions.')
-        print('Identical PDF and blank author')
+            run('build.py','paper.tex','--cached','--output',f)
+            run('check_pdf.py',f)
+            check(digest(f)==digest(root/'paper.pdf'),'PDF binary mismatch. Check Tectonic, TeX bundle and SOURCE_DATE_EPOCH.')
+        print('Identical rebuilt preprint and blank author')
         return
     check(mode in ['quick','all'],'Use files, quick, pdf or all')
     audit()
+    run('check_tables.py')
     run('check.py')
     run('stress.py','inputs')
     with tempfile.TemporaryDirectory(dir=root) as folder:
