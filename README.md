@@ -24,7 +24,7 @@ With 960 labels and five within-batch swaps, eight new seeds gave 98.65% six-ste
 
 ## Reproduction
 
-Download [the release archive](https://github.com/Myles-Li/robust-permutation-composition/releases/tag/v1.1.0) or clone the repository. The archive includes the paper, partial proofs, code, machine-readable results and file hashes.
+Download [the release archive](https://github.com/Myles-AI-Research/robust-permutation-composition/releases/tag/v1.1.0) or clone the repository. The archive includes the paper, partial proofs, code, machine-readable results and file hashes.
 
 Use CPython 3.13.7, NumPy 2.3.2 and SciPy 1.16.2 for the recorded numerical runs. The scripts set common numerical thread limits before importing NumPy. Run sequentially in the unpacked directory, allowing temporary outputs. The numerical checks below need no external data, accelerator or network. Preserve raw file bytes for checksums.
 
@@ -62,11 +62,11 @@ The formal proof uses the exact cost comparison. Graph and mask probabilities, c
 
 Follow [BUILD.md](BUILD.md) for Tectonic, Python dependencies and the pinned upstream style. Use `python -B get_style.py` to obtain the unmodified style and verify its digest. After priming the TeX cache, `python -B verify.py pdf` checks the distributed PDF and compares a fresh offline build byte for byte. Keep paper.pdf unchanged when building an additional copy.
 
-[The original text](article.txt) remains available for comparison with the [first release](https://github.com/Myles-Li/robust-permutation-composition/releases/tag/v1.0.0). The original [ReportLab builder](https://github.com/Myles-Li/robust-permutation-composition/blob/v1.0.0/build.py) belongs to that version. The current builder reads [paper.tex](paper.tex).
+[The original text](article.txt) remains available for comparison with the [first release](https://github.com/Myles-AI-Research/robust-permutation-composition/releases/tag/v1.0.0). The original [ReportLab builder](https://github.com/Myles-AI-Research/robust-permutation-composition/blob/v1.0.0/build.py) belongs to that version. The current builder reads [paper.tex](paper.tex).
 
 ## Rights and attribution
 
-Version 1.1.0. Cite *Robust Learning of Permutation Compositions from Partial Endpoints*, version 1.1.0, with the [versioned source](https://github.com/Myles-Li/robust-permutation-composition/tree/v1.1.0). Preserve attribution and notices, link the applicable license and identify modifications. Codex assisted with research, proofs, implementation, testing and drafting. This research manuscript has not undergone external peer review.
+Version 1.1.0. Cite *Robust Learning of Permutation Compositions from Partial Endpoints*, version 1.1.0, with the [versioned source](https://github.com/Myles-AI-Research/robust-permutation-composition/tree/v1.1.0). Preserve attribution and notices, link the applicable license and identify modifications. Codex assisted with research, proofs, implementation, testing and drafting. This research manuscript has not undergone external peer review.
 
 - Project Python code, Core.lean, .gitattributes, .gitignore and command snippets use the [MIT license](LICENSE). Keep the copyright and permission notice with copies or substantial portions.
 - The build wrapper, PDF checker and LaTeX starter code retain the separate [MIT notice for the template tools](STYLE-LICENSE). Keep both MIT notices when redistributing the complete code. The official JMLR style is obtained separately under its upstream terms.
