@@ -1,5 +1,7 @@
 # Robust learning of permutation compositions from partial endpoints
 
+[简体中文](README.zh.md)
+
 A device executes three reversible commands. You see only the start and the result, and you can try each string on at most half the states. If someone swaps two answers, can you still learn to execute longer strings you never tried?
 
 [The paper](paper.pdf) gives a balanced query design, a polynomial-time recovery proof and matching label bounds up to constants under the conditions below.
